@@ -1,6 +1,6 @@
 ---
 name: repository-workflow
-description: Coordinate authorized changes in a Git repository through an owned worktree, configured environment, commits, verification evidence, PR preparation and post-merge cleanup. Use for repository implementation and resuming its delivery. Skip read-only reviews, explanation-only requests and non-Git work.
+description: Coordinates Git changes through worktree setup, commits, verification, PR creation, CI monitoring and post-merge cleanup. Use when implementing repository changes, preparing or updating a PR, or resuming delivery. Skip read-only reviews, explanation-only requests and non-Git work.
 ---
 
 # Repository workflow
@@ -27,10 +27,12 @@ preparing a PR or closing resources. Resume the recorded task state before actin
 5. Present the result and retained evidence. After Mario confirms correct
    implementation, prepare the PR toward the indicated branch or main.
    Preserve confirmation already given for this version and scope.
-6. Mario manages remote merge. Record the PR and wait for resumption. Before
-   post-merge closure, verify its remote merged state and retained work, then
-   update local main and close owned resources and worktree as the reference
-   specifies. Do not execute or schedule auto-merge.
+6. Run the applicable local gates before pushing. After creating or updating
+   the PR, [monitor its checks](references/worktree-lifecycle.md#monitor-pr-checks)
+   until they pass or a blocker needs Mario's attention.
+7. Mario merges remotely. On resumption, verify the merge and the work it
+   includes, then update local main and close owned resources and the worktree
+   as the reference specifies. Do not execute or schedule auto-merge.
 
 Each supporting skill owns its triggers and content. A missing owner or failed
 selection is a dependency to inspect, not a reason to add a global selector.

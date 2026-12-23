@@ -68,18 +68,44 @@ Confirm implementation through evidence before asking Mario to accept it. If
 that acceptance already applies to this version and scope, retain it. Do not
 create a PR merely because the implementation stage ended without confirmation.
 
-Use the configured host's client. For GitHub, use gh-axi and its pinned procedure;
-for Bitbucket, use the installed bb client's help and configured profile. Do not
-assume every repo is on GitHub. Push only this task's branch as required for the
-authorized PR; preserve repository protection and review rules. Bind the PR to
-the target, actual change, acceptance evidence and known limitations. Attach it
-to the chat when the harness supports that. Reuse an existing task PR rather than
-creating a duplicate on resume.
+Compare the documented checks with the active PR workflows and the scripts
+they invoke. Run each applicable local gate on the commit to push. For
+example, a dependency audit may run separately from the main test command.
+Let required pre-push hooks run their checks and verify their results. Record
+which checks only run in CI. Fix failures within scope before publishing.
 
-Record awaiting-merge and return the PR to Mario. Mario merges through the
-remote. Do not merge locally, invoke remote merge or enable auto-merge. A PR
-being closed is not proof of merge. Do not create a background monitor unless
-requested; resume this recorded workflow when the user continues it.
+Use the harness's PR tools when available. Otherwise follow gh-axi's pinned
+procedure for GitHub or the installed bb client's help and configured profile
+for Bitbucket. Push only the authorized branch and verify the remote head.
+Respect branch protections and review rules. Create or update the task's PR
+with the target, changes, verification evidence and known limitations. Link
+the PR to the conversation when supported.
+
+## Monitor PR checks
+
+After creation and each push, share the PR URL and record the base and head
+SHA. Read the checks and review comments. Track CI for that revision unless
+Mario asks for an earlier handoff. If the head changes, reassess the new
+revision before acting on an older result.
+
+- **Failed.** Read the logs of the first failing step. If an aggregate fails,
+  trace it to the underlying job. Fix regressions within scope, rerun affected
+  gates and push to the same PR. Retry a job only with evidence of a transient
+  failure. If access or scope blocks a fix, link the job and explain what is
+  needed.
+- **Pending.** Use the harness's check watcher. In T3 Code, call
+  `watch_pull_request` with `until: "checks"`, end the turn and recheck the
+  PR on each event. The watch persists across pushes. Elsewhere use the
+  host's CI wait command if available. If monitoring is unavailable, report
+  the last verified status and the limitation.
+- **Finished.** Verify the base, head and expected jobs against the active
+  workflow. Require success for every applicable check, including any
+  aggregate. Investigate missing, cancelled or unexpectedly skipped jobs.
+  Record expected skips and report outstanding reviews separately.
+
+Stop the check watcher before handoff. Record the results and mark the PR
+awaiting merge only after verifying the checks. Mario merges remotely. Never
+merge or enable auto-merge. Wait for merge events only if requested.
 
 ## Verify merge and close
 
