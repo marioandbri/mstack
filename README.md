@@ -168,9 +168,9 @@ Original repository work is MIT licensed. Imported skills retain upstream MIT no
 ## Repository delivery candidate
 
 [repository-workflow](skills/repository-workflow/SKILL.md) coordinates owned
-worktrees, environment readiness, commits, evidence, PR preparation and closure
-after Mario merges in the remote. It reuses existing implementation, test,
-environment and review skills. It does not create a background merge monitor.
+worktrees, environment readiness, commits, evidence and PR delivery. Preparing
+a PR includes running local gates and monitoring CI after each push. Mario
+merges remotely. The agent verifies the merge before closing the worktree.
 The [current AGENTS proposal](docs/agent-maintenance/changes/AM-011-editorial-result.md)
 records the editorial revision and verification limits. The
 [destination review](docs/agent-maintenance/changes/AM-010-classification.md) preserves
